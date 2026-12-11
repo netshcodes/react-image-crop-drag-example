@@ -28,9 +28,10 @@ Pushing to `main` builds the site and publishes it to GitHub Pages through `.git
 | Draggable | `isEditing` | Switched off, the frame keeps its crop, leaves the tab order, and ignores pointer and key input. |
 | zoom | `zoom` | Below the fit the image stops covering the frame, so it centres and stops moving. |
 
-The readout under the frame reports the source size, the size the component scaled it to, and which
-axes you can still drag. An axis moves only while the scaled image is larger than the frame on that
-axis, which is why a tall source drags vertically but not horizontally.
+The readout under the frame reports the source size, the size the component scaled it to, which
+axes you can still drag, and the live image offset reported by `onOffsetChange`. An axis moves only
+while the scaled image is larger than the frame on that axis, which is why a tall source drags
+vertically but not horizontally.
 
 Images you load stay in the browser. The page reads them through `URL.createObjectURL` and uploads nothing.
 
@@ -38,8 +39,8 @@ The three samples are SVGs carrying a percent ruler and a focal point marker, so
 
 ## How it is put together
 
-- `src/catalog.ts` holds the sample images, the frame sizes, and `fit`, which repeats the
-  component's cover-and-clamp arithmetic for the readout.
+- `src/catalog.ts` holds the sample images, the frame sizes, and `fit`, which reuses the
+  component's exported `coverSize` for the readout.
 - `src/App.tsx` holds the selected image, the uploaded image, the frame, `isEditing`, and `zoom`.
   The code block is derived from that state, so it cannot disagree with the frame above it.
 - `public/samples/` holds the three SVG samples.

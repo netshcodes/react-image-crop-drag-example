@@ -19,6 +19,7 @@ export default function App() {
   const [frame, setFrame] = useState(FRAMES[0]);
   const [isEditing, setIsEditing] = useState(true);
   const [zoom, setZoom] = useState(1);
+  const [offset, setOffset] = useState<{ x: number; y: number } | null>(null);
   const [copied, setCopied] = useState(false);
   const [uploadFailed, setUploadFailed] = useState(false);
   const uploadedUrl = useRef<string | null>(null);
@@ -107,6 +108,7 @@ export default function App() {
               containerHeight={frame.height}
               isEditing={isEditing}
               zoom={zoom}
+              onOffsetChange={setOffset}
             />
           </div>
 
@@ -132,6 +134,10 @@ export default function App() {
             <div>
               <dt>Drag axis</dt>
               <dd>{dragAxis(geometry.dragX, geometry.dragY)}</dd>
+            </div>
+            <div>
+              <dt>Image offset</dt>
+              <dd>{offset ? `${Math.round(offset.x)}, ${Math.round(offset.y)}` : 'centred'}</dd>
             </div>
           </dl>
 

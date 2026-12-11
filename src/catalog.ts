@@ -38,6 +38,8 @@ export const ZOOM_MIN = 0.25;
 export const ZOOM_MAX = 3;
 export const ZOOM_STEP = 0.05;
 
+import { coverSize } from 'react-image-crop-drag';
+
 type Fit = {
   width: number;
   height: number;
@@ -45,18 +47,15 @@ type Fit = {
   dragY: boolean;
 };
 
-// Mirrors coverSize and clampAxis from the package, so the readout below the
-// frame states the same rule the component enforces.
+// The component exports the same coverScale it enforces, so the readout below
+// the frame states the same rule instead of repeating it.
 export function fit(picture: Picture, frame: Frame, zoom: number): Fit {
-  const pictureRatio = picture.width / picture.height;
-  const frameRatio = frame.width / frame.height;
-  const cover =
-    pictureRatio > frameRatio
-      ? { width: frame.height * pictureRatio, height: frame.height }
-      : { width: frame.width, height: frame.width / pictureRatio };
+  const size = coverSize(picture, frame.width, frame.height, zoom);
 
-  const width = cover.width * zoom;
-  const height = cover.height * zoom;
-
-  return { width, height, dragX: width > frame.width, dragY: height > frame.height };
+  return {
+    width: size.width,
+    height: size.height,
+    dragX: size.width > frame.width,
+    dragY: size.height > frame.height
+  };
 }
